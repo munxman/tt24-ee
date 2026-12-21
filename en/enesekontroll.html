@@ -473,11 +473,11 @@ html, body { margin:0; padding:0; background:var(--paper); color:var(--ink); -we
 
     <div class="quiz-question-card" data-q="7">
       <span class="quiz-q-number">Question 7 / 10 · <span class="quiz-q-category">Safety Representative</span></span>
-      <p class="quiz-q-text">If you have 10 or more employees, have they elected a workplace safety representative (töökeskkonnavolinik)?</p>
-      <p class="quiz-q-hint">Companies with 10 or more employees must have a safety representative elected by the staff. The employer organises the election, but it is the employees who vote. If you have fewer than 10 employees, select "Yes / Not required".</p>
+      <p class="quiz-q-text">Have you organised an election if at least 10% of employees requested a safety representative?</p>
+      <p class="quiz-q-hint">Since 26 October 2026, the employer must organise a workplace safety representative election if at least 10% of employees in the company, unit or shift request it. If no representative is elected, the employer must consult employees directly on occupational health and safety.</p>
       <div class="quiz-options">
-        <button class="quiz-opt" data-q="7" data-val="true"><span class="quiz-opt-mark">Yes</span><span>Yes / Not required (&lt;10 employees)</span></button>
-        <button class="quiz-opt" data-q="7" data-val="false"><span class="quiz-opt-mark">No</span><span>No / Not done (10+ employees)</span></button>
+        <button class="quiz-opt" data-q="7" data-val="true"><span class="quiz-opt-mark">Yes</span><span>Yes / No request for an election</span></button>
+        <button class="quiz-opt" data-q="7" data-val="false"><span class="quiz-opt-mark">No</span><span>No / Requested but not done</span></button>
       </div>
       <div class="quiz-nav"><div><button class="qbtn" onclick="goPrev(7)">Back</button></div><div><button class="qbtn qbtn-next" id="nextBtn7" style="display:none" onclick="goNext(7)">Next</button></div></div>
     </div>
@@ -715,8 +715,8 @@ var questions = [
   { id: 6,  text: 'Accident register',
     failMsg: 'An accident register does not exist. Create one immediately; a template is available on the Labour Inspectorate (Tööinspektsioon) website.',
     failSeverity: 'yellow', resource: 'korduma.html#tooonnetus' },
-  { id: 7,  text: 'Safety representative (10+ employees)',
-    failMsg: 'A safety representative is mandatory in companies with 10 or more employees. Organise an election among your staff.',
+  { id: 7,  text: 'Safety representative election',
+    failMsg: 'Since 26 October 2026, the employer must organise a workplace safety representative election if at least 10% of employees in the company, unit or shift request it. If no representative is elected, the employer must consult employees directly on occupational health and safety.',
     failSeverity: 'yellow', resource: 'korduma.html#faq-volinik' },
   { id: 8,  text: 'Workplace measurements',
     failMsg: 'Required workplace measurements have not been carried out. Commission measurements from an accredited laboratory.',

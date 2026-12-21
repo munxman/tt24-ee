@@ -465,11 +465,11 @@ html, body { margin:0; padding:0; background:var(--paper); color:var(--ink); -we
 
     <div class="quiz-question-card" data-q="7">
       <span class="quiz-q-number">Küsimus 7 / 10 · <span class="quiz-q-category">Töökeskkonnavolinik</span></span>
-      <p class="quiz-q-text">Kui Teil on 10 või rohkem töötajat, kas töötajad on valinud töökeskkonnavoliniku?</p>
-      <p class="quiz-q-hint">10+ töötajaga ettevõttes peavad töötajad ise valima töökeskkonnavoliniku. Tööandja korraldab valimise, kuid valivad töötajad. Kui Teil on alla 10 töötaja, valige "Jah / Pole vajalik".</p>
+      <p class="quiz-q-text">Kas olete korraldanud töökeskkonnavoliniku valimised, kui seda soovib vähemalt 10% töötajatest?</p>
+      <p class="quiz-q-hint">Alates 26.10.2026 tuleb tööandjal korraldada töökeskkonnavoliniku valimised, kui seda soovib vähemalt 10% ettevõtte, struktuuriüksuse või vahetuse töötajatest. Kui volinikku ei valita, konsulteerib tööandja töötervishoiu ja tööohutuse küsimustes otse töötajatega.</p>
       <div class="quiz-options">
-        <button class="quiz-opt" data-q="7" data-val="true"><span class="quiz-opt-mark">Jah</span><span>Jah / Pole vajalik (&lt;10 töötajat)</span></button>
-        <button class="quiz-opt" data-q="7" data-val="false"><span class="quiz-opt-mark">Ei</span><span>Ei / Pole tehtud (10+ töötajat)</span></button>
+        <button class="quiz-opt" data-q="7" data-val="true"><span class="quiz-opt-mark">Jah</span><span>Jah / Valimist ei ole soovitud</span></button>
+        <button class="quiz-opt" data-q="7" data-val="false"><span class="quiz-opt-mark">Ei</span><span>Ei / Soovitud, kuid korraldamata</span></button>
       </div>
       <div class="quiz-nav"><div><button class="qbtn" onclick="goPrev(7)">Tagasi</button></div><div><button class="qbtn qbtn-next" id="nextBtn7" style="display:none" onclick="goNext(7)">Järgmine</button></div></div>
     </div>
@@ -697,8 +697,8 @@ var questions = [
   { id: 6,  text: 'Tööõnnetuste register',
     failMsg: 'Tööõnnetuste register puudub. Looge see kohe, vormi leiate Tööinspektsiooni kodulehelt.',
     failSeverity: 'yellow', resource: 'korduma.html#tooonnetus' },
-  { id: 7,  text: 'Töökeskkonnavolinik (10+ töötajat)',
-    failMsg: '10+ töötajaga ettevõttes on töökeskkonnavolinik kohustuslik. Korraldage töötajate hulgas valimine.',
+  { id: 7,  text: 'Töökeskkonnavoliniku valimine',
+    failMsg: 'Alates 26.10.2026 tuleb tööandjal korraldada töökeskkonnavoliniku valimised, kui seda soovib vähemalt 10% ettevõtte, struktuuriüksuse või vahetuse töötajatest. Kui volinikku ei valita, konsulteerib tööandja töötervishoiu ja tööohutuse küsimustes otse töötajatega.',
     failSeverity: 'yellow', resource: 'korduma.html#faq-volinik' },
   { id: 8,  text: 'Töökeskkonna mõõtmised',
     failMsg: 'Vajalikud töökeskkonna mõõtmised on tegemata. Tellige mõõtmised akrediteeritud laborist.',

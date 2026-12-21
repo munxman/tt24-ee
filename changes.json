@@ -33,11 +33,11 @@
           "Uuendage värbajate, juhtide ja personalitöötajate juhiseid ning säilitage kandidaadile antud palgainfo kirjalikku taasesitamist võimaldavas vormis."
         ] },
         { "type": "h3", "text": "Oluline täpsustus TTOS-i kohta" },
-        { "type": "p", "html": "Riigi Teataja näitab TTOS-i uut tervikteksti jõustumiskuupäevaga 13.07.2026, sest töökeskkonna andmekogule lisati palgaläbipaistvuse eesmärk ja andmeliik. See ei tähenda, et valitsuse eraldi avalikustatud tööohutuse lihtsustamispakett oleks jõustunud. Kehtiva TTOS-i järgi on riskianalüüs, nelja kuu tervisekontrolli tähtaeg ja senine töökeskkonnavoliniku kord endiselt jõus." }
+        { "type": "p", "html": "13.07.2026 muudatus käsitles palgaläbipaistvuse andmekogu. Hilisemad tööohutuse lihtsustamise muudatused jõustusid eraldi oktoobris ja novembris 2026. Vaadake allpool nende jõustunud muudatuste ülevaadet." }
       ],
       "related_label": "Seotud TT24 sisu:",
       "related": [
-        { "href": "artiklid/ttos-2026-muudatused.html", "label": "TTOS 2026 - mis kehtib ja mis on eelnõu" },
+        { "href": "artiklid/ttos-2026-muudatused.html", "label": "TTOS 2026 - jõustunud muudatused" },
         { "href": "artiklid/riskianaluus-juhend.html", "label": "Riskianalüüsi juhend" }
       ],
       "sources": [
@@ -133,41 +133,64 @@
     },
     {
       "id": "ttos-deregulatsioon-eelnou",
-      "status": "proposed",
-      "status_label": "Eelnõus · ei kehti veel",
-      "effective_date": null,
+      "status": "in_force",
+      "status_label": "Jõustunud · oktoober ja november 2026",
+      "effective_date": "2026-10-26",
       "published_date": "2026-04-16",
-      "modified_date": "2026-07-27",
-      "impact": null,
+      "modified_date": "2026-12-21",
+      "impact": "high",
       "audience": "Puudutab: tööandjaid",
       "meta_source": "Vabariigi Valitsus, Riigi Teataja",
-      "headline_list": "Tulekul: töötervishoiu nõuete ulatuslik leevendamine (deregulatsiooni eelnõu)",
-      "title": "Tulekul: töötervishoiu nõuete ulatuslik leevendamine (deregulatsiooni eelnõu)",
-      "lead": "Vabariigi Valitsus avalikustas eelnõu, mis leevendaks mitmeid töötervishoiu kohustusi. Seisuga 27. juuli 2026 ei sisalda kehtiv TTOS neid leevendusi. Riigi Teatajas 13.07.2026 jõustunud TTOS-i terviktekst muutis palgaläbipaistvusega seotud andmekogu sätteid, mitte riskianalüüsi, tervisekontrolli ega töökeskkonnavoliniku nõudeid.",
+      "headline_list": "2026. aasta töötervishoiu nõuete muudatused",
+      "title": "2026. aasta töötervishoiu nõuete muudatused",
+      "lead": "Riigikogu võttis töötervishoiu ja tööohutuse seaduse muudatused (888 SE) vastu 30.09.2026. Muudatused jõustuvad eri kuupäevadel; allpool on kolm tööandjale olulist jõustunud muudatust.",
       "body": [
-        { "type": "h3", "text": "Mida eelnõu kavandab" },
-        { "type": "ul", "items": [
-          "Esmane tervisekontroll pikeneks neljalt kuult kuuele (kõrgendatud riskiga tööde puhul jääks õigus teha kontroll varem).",
-          "Ühe inimese ettevõte (sama isik on ainuosanik, ainus juhatuse liige ja ainus töötaja) jääks TTOS täismahust välja.",
-          "Alla 10 töötajaga ettevõte ei peaks esitama riskianalüüsi Tööinspektsiooni andmekogusse. Kirjalik riskianalüüs tuleks endiselt koostada - kaoks ainult andmekogusse esitamine.",
-          "Iga-aastase sisekontrolli eraldi kohustus kaoks.",
-          "Töökeskkonnavolinik ja -nõukogu muutuksid vajaduspõhiseks."
-        ] },
-        { "type": "h3", "text": "Mida tööandjal praegu teha" },
-        { "type": "p", "html": "Järgige kehtivat TTOS-i: riskianalüüs tuleb endiselt Tööinspektsioonile edastada, esmane tervisekontroll korraldada nelja kuu jooksul ning 10 või enama töötajaga ettevõttes valida töökeskkonnavolinik. Ärge lõpetage neid tegevusi valitsuse eelnõu või uudisloo põhjal." }
+        {
+          "type": "h3",
+          "text": "Mida tööandjal teada"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Esmane tervisekontroll: alates 26.10.2026 on üldtähtaeg kuus kuud tööle asumisest. Öötöötajate ning seaduses nimetatud ohutegurite ja kaevandustöö puhul tuleb tervisekontroll korraldada enne tööle asumist või ohuteguriga kokkupuudet. Täpsemad tingimused on TTOS § 13¹ lõigetes 4–8.",
+            "Alates 26.11.2026 ei pea alla kümne töötajaga ettevõte riskianalüüsi Tööinspektsiooni andmekogusse esitama. Töötajate arvu määramisel lähtutakse kuue kuu keskmisest. Riskianalüüs tuleb endiselt koostada, ajakohasena hoida ja riske vähendada.",
+            "Alates 26.10.2026 ei ole eraldi süstemaatilise sisekontrolli korraldamise nõuet. Tööandja peab siiski töökeskkonna ohutust jälgima ja ohtude vähendamiseks tegutsema."
+          ]
+        }
       ],
       "related_label": "Põhjalik ülevaade:",
       "related": [
-        { "href": "artiklid/ttos-2026-muudatused.html", "label": "Töötervishoiu ja tööohutuse seadus 2026 - jõustunud muudatused ja eelnõu" }
+        {
+          "href": "artiklid/ttos-2026-muudatused.html",
+          "label": "TTOS 2026 - jõustunud muudatused"
+        }
       ],
       "sources": [
-        { "name": "Vabariigi Valitsus - tööohutuse reeglite lihtsustamise eelnõu", "url": "https://www.valitsus.ee/uudised/valitsus-lihtsustab-tooohutuse-reegleid-ja-vahendab-ettevotjate-burokraatiat" },
-        { "name": "Riigi Teataja - TTOS kehtiv terviktekst alates 13.07.2026", "url": "https://www.riigiteataja.ee/akt/103072026046" }
+        {
+          "name": "Riigikogu - seaduse vastuvõtmine",
+          "url": "https://www.riigikogu.ee/pressiteated/riigikogu-vottis-vastu-kolm-seadust-kolm-otsust-ja-kaks-avaldust/"
+        },
+        {
+          "name": "Riigi Teataja - kehtiv TTOS",
+          "url": "https://www.riigiteataja.ee/akt/TTOS"
+        },
+        {
+          "name": "Tööelu - tervisekontroll",
+          "url": "https://www.tooelu.ee/et/81/tootervishoiuteenus"
+        },
+        {
+          "name": "Tööelu - riskianalüüs",
+          "url": "https://www.tooelu.ee/et/uudised/1848/vaikeettevotetel-vahem-burokraatiat-riskianaluusi-ei-pea-esitama-kuid-ohte-tuleb"
+        },
+        {
+          "name": "Tööelu - sisekontroll",
+          "url": "https://www.tooelu.ee/et/uudised/1859/kas-tookeskkonna-sisekontroll-endiselt-kohustuslik"
+        }
       ],
       "teaser": {
-        "num": "Eelnõus",
-        "title": "Tulekul: töötervishoiu nõuete leevendamine",
-        "desc": "Valitsuse eelnõu kavandab tervisekontrolli tähtaja ja väikeettevõtete nõuete leevendamist. Seisuga 27.07.2026 ei sisalda kehtiv TTOS neid muudatusi - senised nõuded jäävad jõusse.",
+        "num": "Jõustunud",
+        "title": "2026. aasta töötervishoiu nõuete muudatused",
+        "desc": "Esmase tervisekontrolli üldtähtaeg pikenes 26.10.2026 kuue kuuni. Väikeettevõtete aruandlus vähenes, kuid töötajate ohutuse tagamise kohustus säilib.",
         "audience": "Puudutab: tööandjaid"
       }
     },

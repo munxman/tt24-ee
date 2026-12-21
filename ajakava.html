@@ -799,7 +799,11 @@ function formatDate(d) {
 
 function addMonths(d, months) {
   var result = new Date(d);
+  var day = result.getDate();
+  result.setDate(1);
   result.setMonth(result.getMonth() + months);
+  var lastDay = new Date(result.getFullYear(), result.getMonth() + 1, 0).getDate();
+  result.setDate(Math.min(day, lastDay));
   return result;
 }
 
@@ -911,10 +915,11 @@ function buildItems(firstEmployeeDate, nightwork, sectorKey) {
       id: 'esimene-tervisekontroll',
       icon: '',
       title: 'Esimene tervisekontroll',
-      description: 'Öötöötajatele ja kõrgema riskiga töödele - enne tööle asumist',
+      description: 'Esmase tervisekontrolli planeerimine enne tööle asumist',
+      estimated: !nightwork,
       deadline: healthCheckDeadline,
       ref: 'TTOS § 13¹ lg 6',
-      note: nightwork ? 'Öötöö kohustab kontrolli enne tööle asumist' : 'Kõrgem riskitase kohustab kontrolli enne tööle asumist'
+      note: nightwork ? 'Öötöö: enne tööle asumist. Kontrollige ka teiste ohutegurite nõudeid.' : 'Ettevaatlik planeerimiskuupäev, mitte kogu tegevusala seadusest tulenev kohustus. Kontrollige tegelikku riskianalüüsi ja TTOS § 13¹ lg 7.'
     });
   } else {
     healthCheckDeadline = addMonths(firstEmployeeDate, firstEmployeeDate >= new Date(2026, 9, 26) ? 6 : 4);
@@ -925,7 +930,7 @@ function buildItems(firstEmployeeDate, nightwork, sectorKey) {
       description: 'Töötaja esmane tervisekontroll töötervishoiuarsti juures',
       deadline: healthCheckDeadline,
       ref: 'TTOS § 13¹ lg 6',
-      note: '6 kuu jooksul tööle asumisest (alates 26.10.2026, varem 4 kuud)'
+      note: (firstEmployeeDate >= new Date(2026, 9, 26) ? 'Üldtähtaeg: kuus kuud' : 'Planeerimisel varasem nelja kuu reegel; kontrollige üleminekujuhtumeid') + '. Seaduses nimetatud kokkupuute või kaevandustöö korral varem. Varasem sobiv kontroll võib tähtaega muuta.'
     });
   }
 
@@ -934,8 +939,9 @@ function buildItems(firstEmployeeDate, nightwork, sectorKey) {
   items.push({
     id: 'perioodiline-kontroll-1',
     icon: '',
-    title: 'Perioodiline tervisekontroll (1. kord)',
-    description: 'Regulaarne tervisekontroll vastavalt riskitasemele',
+    title: 'Perioodiline tervisekontroll (1. kord, hinnang)',
+    estimated: true,
+    description: 'Planeerimishinnang; tegelik tähtaeg vastavalt töötervishoiuarsti otsusele.',
     deadline: periodicDeadline,
     ref: 'TTOS § 13¹ lg 8',
     note: 'Tavaliselt iga ' + (freq === 12 ? '12 kuu' : freq === 24 ? '2 aasta' : freq === 30 ? '2,5 aasta' : '3 aasta') + ' järel; täpse sageduse määrab töötervishoiuarst (vähemalt iga 3 aasta järel)'
@@ -946,8 +952,9 @@ function buildItems(firstEmployeeDate, nightwork, sectorKey) {
   items.push({
     id: 'perioodiline-kontroll-2',
     icon: '',
-    title: 'Perioodiline tervisekontroll (2. kord)',
-    description: 'Regulaarne tervisekontroll vastavalt riskitasemele',
+    title: 'Perioodiline tervisekontroll (2. kord, hinnang)',
+    estimated: true,
+    description: 'Planeerimishinnang; tegelik tähtaeg vastavalt töötervishoiuarsti otsusele.',
     deadline: periodic2Deadline,
     ref: 'TTOS § 13¹ lg 8',
     note: 'Tavaliselt iga ' + (freq === 12 ? '12 kuu' : freq === 24 ? '2 aasta' : freq === 30 ? '2,5 aasta' : '3 aasta') + ' järel; täpse sageduse määrab töötervishoiuarst (vähemalt iga 3 aasta järel)'
@@ -1010,16 +1017,17 @@ function renderTimeline() {
     else if (status === 'soon') { dotClass = 'timeline-dot--soon'; statusClass = 'timeline-status--soon'; }
 
     // Check if deadline is same as firstEmployee (immediate)
-    var isImmediate = (item.deadline.getTime() === firstEmployeeDate.getTime()) && status !== 'past';
+    var isImmediate = (item.deadline.getTime() === firstEmployeeDate.getTime()) && status !== 'past' && !item.estimated;
+    if (item.estimated) { dotClass = 'timeline-dot--future'; statusClass = 'timeline-status--future'; }
     if (isImmediate && status === 'future') { dotClass = 'timeline-dot--immediate'; statusClass = 'timeline-status--immediate'; }
 
     html += '<div class="timeline-item">';
     html += '<div class="timeline-dot ' + dotClass + '">' + item.icon + '</div>';
     html += '<div class="timeline-content">';
     html += '<div class="timeline-title">' + item.title + '</div>';
-    html += '<div class="timeline-date">Tähtaeg: ' + formatDate(item.deadline) + '</div>';
+    html += '<div class="timeline-date">' + (item.estimated ? 'Hinnanguline kuupäev: ' : 'Tähtaeg: ') + formatDate(item.deadline) + '</div>';
     html += '<div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">';
-    html += '<span class="timeline-status ' + statusClass + '">' + statusIcon(status) + ' ' + statusLabel(status, item.deadline) + '</span>';
+    html += '<span class="timeline-status ' + statusClass + '">' + (item.estimated ? 'Planeerimishinnang' : statusIcon(status) + ' ' + statusLabel(status, item.deadline)) + '</span>';
     html += '</div>';
     html += '<div class="timeline-ref">' + item.ref + ' - ' + item.note + '</div>';
     html += '</div>';
@@ -1065,12 +1073,7 @@ function generateICS(items) {
   lines.push('X-WR-TIMEZONE:Europe/Tallinn');
 
   var now = new Date();
-  var dtstamp = now.getFullYear() + '' +
-    padZero(now.getMonth() + 1) + '' +
-    padZero(now.getDate()) + 'T' +
-    padZero(now.getHours()) + '' +
-    padZero(now.getMinutes()) + '' +
-    padZero(now.getSeconds()) + 'Z';
+  var dtstamp = now.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
 
   items.forEach(function (item) {
     // 2-week reminder
@@ -1081,8 +1084,10 @@ function generateICS(items) {
     lines.push('UID:' + makeUID(item.id, item.deadline));
     lines.push('DTSTAMP:' + dtstamp);
     lines.push('DTSTART;VALUE=DATE:' + toICSDate(item.deadline));
-    lines.push('DTEND;VALUE=DATE:' + toICSDate(item.deadline));
-    lines.push('SUMMARY:' + escapeICS('Töötervishoiu: ' + item.title));
+    var exclusiveEnd = new Date(item.deadline);
+    exclusiveEnd.setDate(exclusiveEnd.getDate() + 1);
+    lines.push('DTEND;VALUE=DATE:' + toICSDate(exclusiveEnd));
+    lines.push('SUMMARY:' + escapeICS('Töötervishoiu: ' + (item.estimated ? '[Hinnang] ' : '') + item.title));
     lines.push('DESCRIPTION:' + escapeICS(item.description + '\\n\\nViide: ' + item.ref + '\\n' + item.note + '\\n\\nAllikas: TT24.ee - Töötervishoiu Teejuht'));
     lines.push('CATEGORIES:Töötervishoiu');
     lines.push('URL:https://tt24.ee/ajakava.html');

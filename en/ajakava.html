@@ -801,7 +801,11 @@ function formatDate(d) {
 
 function addMonths(d, months) {
   var result = new Date(d);
+  var day = result.getDate();
+  result.setDate(1);
   result.setMonth(result.getMonth() + months);
+  var lastDay = new Date(result.getFullYear(), result.getMonth() + 1, 0).getDate();
+  result.setDate(Math.min(day, lastDay));
   return result;
 }
 
@@ -913,10 +917,11 @@ function buildItems(firstEmployeeDate, nightwork, sectorKey) {
       id: 'esimene-tervisekontroll',
       icon: '',
       title: 'First health check',
-      description: 'For night workers and higher-risk roles - before starting work',
+      description: 'Initial health check - pre-work planning date',
+      estimated: !nightwork,
       deadline: healthCheckDeadline,
       ref: 'TTOS § 13¹ lg 6',
-      note: nightwork ? 'Night work requires a health check before starting' : 'Higher risk level requires a health check before starting'
+      note: nightwork ? 'Night work: before starting. Check other applicable exposure requirements.' : 'Conservative planning date, not a sector-wide legal obligation. Check the actual risk assessment and TTOS § 13¹(7).'
     });
   } else {
     healthCheckDeadline = addMonths(firstEmployeeDate, firstEmployeeDate >= new Date(2026, 9, 26) ? 6 : 4);
@@ -927,7 +932,7 @@ function buildItems(firstEmployeeDate, nightwork, sectorKey) {
       description: "Employee's initial health check with an occupational health physician",
       deadline: healthCheckDeadline,
       ref: 'TTOS § 13¹ lg 6',
-      note: 'Within 6 months of starting work (from 26 October 2026, earlier 4 months)'
+      note: (firstEmployeeDate >= new Date(2026, 9, 26) ? 'General deadline: six months' : 'Planning based on the earlier four-month rule; confirm transition cases') + '. Required checks for specific exposures or mining must take place earlier. An eligible prior check may change the date.'
     });
   }
 
@@ -936,8 +941,9 @@ function buildItems(firstEmployeeDate, nightwork, sectorKey) {
   items.push({
     id: 'perioodiline-kontroll-1',
     icon: '',
-    title: 'Periodic health check (1st)',
-    description: 'Regular health check according to risk level',
+    title: 'Periodic health check (1st, estimate)',
+    estimated: true,
+    description: 'Illustrative planning date only; use the actual occupational health physician decision.',
     deadline: periodicDeadline,
     ref: 'TTOS § 13¹ lg 8',
     note: 'Typically every ' + (freq === 12 ? '12 months' : freq === 24 ? '2 years' : freq === 30 ? '2.5 years' : '3 years') + '; the exact frequency is determined by the occupational health physician (at least every 3 years)'
@@ -948,8 +954,9 @@ function buildItems(firstEmployeeDate, nightwork, sectorKey) {
   items.push({
     id: 'perioodiline-kontroll-2',
     icon: '',
-    title: 'Periodic health check (2nd)',
-    description: 'Regular health check according to risk level',
+    title: 'Periodic health check (2nd, estimate)',
+    estimated: true,
+    description: 'Illustrative planning date only; use the actual occupational health physician decision.',
     deadline: periodic2Deadline,
     ref: 'TTOS § 13¹ lg 8',
     note: 'Typically every ' + (freq === 12 ? '12 months' : freq === 24 ? '2 years' : freq === 30 ? '2.5 years' : '3 years') + '; the exact frequency is determined by the occupational health physician (at least every 3 years)'
@@ -1012,16 +1019,17 @@ function renderTimeline() {
     else if (status === 'soon') { dotClass = 'timeline-dot--soon'; statusClass = 'timeline-status--soon'; }
 
     // Check if deadline is same as firstEmployee (immediate)
-    var isImmediate = (item.deadline.getTime() === firstEmployeeDate.getTime()) && status !== 'past';
+    var isImmediate = (item.deadline.getTime() === firstEmployeeDate.getTime()) && status !== 'past' && !item.estimated;
+    if (item.estimated) { dotClass = 'timeline-dot--future'; statusClass = 'timeline-status--future'; }
     if (isImmediate && status === 'future') { dotClass = 'timeline-dot--immediate'; statusClass = 'timeline-status--immediate'; }
 
     html += '<div class="timeline-item">';
     html += '<div class="timeline-dot ' + dotClass + '">' + item.icon + '</div>';
     html += '<div class="timeline-content">';
     html += '<div class="timeline-title">' + item.title + '</div>';
-    html += '<div class="timeline-date">Deadline: ' + formatDate(item.deadline) + '</div>';
+    html += '<div class="timeline-date">' + (item.estimated ? 'Estimated date: ' : 'Deadline: ') + formatDate(item.deadline) + '</div>';
     html += '<div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">';
-    html += '<span class="timeline-status ' + statusClass + '">' + statusIcon(status) + ' ' + statusLabel(status, item.deadline) + '</span>';
+    html += '<span class="timeline-status ' + statusClass + '">' + (item.estimated ? 'Planning estimate' : statusIcon(status) + ' ' + statusLabel(status, item.deadline)) + '</span>';
     html += '</div>';
     html += '<div class="timeline-ref">' + item.ref + ' - ' + item.note + '</div>';
     html += '</div>';
@@ -1067,12 +1075,7 @@ function generateICS(items) {
   lines.push('X-WR-TIMEZONE:Europe/Tallinn');
 
   var now = new Date();
-  var dtstamp = now.getFullYear() + '' +
-    padZero(now.getMonth() + 1) + '' +
-    padZero(now.getDate()) + 'T' +
-    padZero(now.getHours()) + '' +
-    padZero(now.getMinutes()) + '' +
-    padZero(now.getSeconds()) + 'Z';
+  var dtstamp = now.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
 
   items.forEach(function (item) {
     // 2-week reminder
@@ -1083,8 +1086,10 @@ function generateICS(items) {
     lines.push('UID:' + makeUID(item.id, item.deadline));
     lines.push('DTSTAMP:' + dtstamp);
     lines.push('DTSTART;VALUE=DATE:' + toICSDate(item.deadline));
-    lines.push('DTEND;VALUE=DATE:' + toICSDate(item.deadline));
-    lines.push('SUMMARY:' + escapeICS('Occupational health: ' + item.title));
+    var exclusiveEnd = new Date(item.deadline);
+    exclusiveEnd.setDate(exclusiveEnd.getDate() + 1);
+    lines.push('DTEND;VALUE=DATE:' + toICSDate(exclusiveEnd));
+    lines.push('SUMMARY:' + escapeICS('Occupational health: ' + (item.estimated ? '[Estimate] ' : '') + item.title));
     lines.push('DESCRIPTION:' + escapeICS(item.description + '\\n\\nReference: ' + item.ref + '\\n' + item.note + '\\n\\nSource: TT24.ee - Occupational Health Guide'));
     lines.push('CATEGORIES:Occupational Health');
     lines.push('URL:https://tt24.ee/en/ajakava.html');
